@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MFE Vue</title>
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <script type="module" src="/mfe-vue.js"></script>
+
+    <script type="module">
+      (() => {
+        const mount = document.getElementById("app");
+        if (!mount) return;
+
+        const node = document.createElement("mfe-vue");
+
+        node.context = {
+          assetBase: location.origin,
+          theme: "light",
+          locale: "pt-BR",
+          user: { id: "1" },
+          capabilities: { navigate: (to) => alert("navigate -> " + to) },
+        };
+
+        mount.appendChild(node);
+      })();
+    </script>
+  </body>
+</html>
